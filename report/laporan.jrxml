@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE jasperReport PUBLIC "-//JasperReports//DTD Report Design//EN"
+        "http://jasperreports.sourceforge.net/dtds/jasperreport.dtd">
+
+<jasperReport name="laporan_barang"
+              pageWidth="595" pageHeight="842"
+              columnWidth="555"
+              leftMargin="20" rightMargin="20"
+              topMargin="20" bottomMargin="20">
+
+    <!-- ========== PARAMETER ========== -->
+    <parameter name="judul" class="java.lang.String"/>
+
+    <!-- ========== FIELD ========== -->
+    <field name="idBarang" class="java.lang.Integer"/>
+    <field name="namaBarang" class="java.lang.String"/>
+    <field name="kategori" class="java.lang.String"/>
+    <field name="stok" class="java.lang.Integer"/>
+    <field name="tanggalMasuk" class="java.time.LocalDate"/>
+
+    <!-- ========== TITLE ========== -->
+    <title>
+        <band height="60">
+            <textField>
+                <reportElement x="0" y="10" width="555" height="40"/>
+                <textElement textAlignment="Center">
+                    <font size="18" isBold="true"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$P{judul}]]></textFieldExpression>
+            </textField>
+        </band>
+    </title>
+
+    <!-- ========== HEADER KOLOM ========== -->
+    <columnHeader>
+        <band height="20">
+
+            <staticText>
+                <reportElement x="0" y="0" width="40" height="20"/>
+                <textElement textAlignment="Center">
+                    <font isBold="true"/>
+                </textElement>
+                <text>ID</text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="40" y="0" width="150" height="20"/>
+                <textElement textAlignment="Center">
+                    <font isBold="true"/>
+                </textElement>
+                <text>Nama Barang</text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="190" y="0" width="120" height="20"/>
+                <textElement textAlignment="Center">
+                    <font isBold="true"/>
+                </textElement>
+                <text>Kategori</text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="310" y="0" width="80" height="20"/>
+                <textElement textAlignment="Center">
+                    <font isBold="true"/>
+                </textElement>
+                <text>Stok</text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="390" y="0" width="165" height="20"/>
+                <textElement textAlignment="Center">
+                    <font isBold="true"/>
+                </textElement>
+                <text>Tanggal Masuk</text>
+            </staticText>
+
+        </band>
+    </columnHeader>
+
+    <!-- ========== DETAIL (baris data) ========== -->
+    <detail>
+        <band height="18">
+
+            <textField>
+                <reportElement x="0" y="0" width="40" height="18"/>
+                <textElement textAlignment="Center"/>
+                <textFieldExpression><![CDATA[$F{idBarang}]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="40" y="0" width="150" height="18"/>
+                <textFieldExpression><![CDATA[$F{namaBarang}]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="190" y="0" width="120" height="18"/>
+                <textFieldExpression><![CDATA[$F{kategori}]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="310" y="0" width="80" height="18"/>
+                <textElement textAlignment="Center"/>
+                <textFieldExpression><![CDATA[$F{stok}]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="390" y="0" width="165" height="18"/>
+                <textElement textAlignment="Center"/>
+                <textFieldExpression><![CDATA[$F{tanggalMasuk}]]></textFieldExpression>
+            </textField>
+
+        </band>
+    </detail>
+
+</jasperReport>
